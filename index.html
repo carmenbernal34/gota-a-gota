@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GOTA A GOTA | Recolecta, ahorra y reutiliza</title>
+  <meta name="description" content="Kit sencillo para recolectar, reutilizar y ahorrar agua lluvia.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <a href="#inicio" class="logo">
+    <img src="img/logo.png" alt="Logo Gota a Gota">
+    <span>GOTA A GOTA</span>
+  </a>
+
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+  <label for="menu-toggle" class="menu-icono" aria-label="Abrir menú">☰</label>
+
+  <nav class="menu">
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#productos">Productos</a>
+    <a href="#promociones">Promociones</a>
+    <a href="#calculadora">Calculadora</a>
+    <a href="#contacto" class="menu-cta">Contacto</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="inicio" class="portada">
+  <h1 class="solo-lector">GOTA A GOTA: Recolecta, ahorra y reutiliza</h1>
+  <div class="portada-marco">
+    <img src="img/banner.jpg" alt="Agua de lluvia cayendo de un techo y un globo terráqueo dentro de una gota">
+    <a href="#productos" class="boton portada-boton">Conoce nuestros productos</a>
+  </div>
+  <p class="portada-frase">¡Aprovecha cada gota y cuida el planeta!</p>
+</section>
+
+<section id="nosotros" class="nosotros">
+  <div class="nosotros-texto">
+    <h2><img src="img/hoja.png" alt="">Sobre nosotros</h2>
+    <p>Somos un emprendimiento comprometido con el medio ambiente que ofrece soluciones innovadoras para el ahorro de agua.</p>
+    <p><strong>Nuestra historia:</strong> vimos cuánta agua limpia se perdía en cada aguacero y creamos un kit sencillo, económico y fácil de instalar para que cualquier familia pueda aprovecharla.</p>
+    <p><strong>Qué ofrecemos y qué nos diferencia:</strong> tres productos que trabajan juntos (kit básico, filtro e instalación), materiales económicos o recipientes reutilizados, y un sistema que puede crecer poco a poco, según tu presupuesto.</p>
+    <a href="#productos" class="boton">Conoce nuestros productos</a>
+  </div>
+  <img src="img/beneficios.jpg" alt="Beneficios: cuida el medio ambiente, reduce el consumo de agua y ahorra dinero" class="nosotros-imagen">
+</section>
+
+<section id="productos" class="catalogo">
+  <h2><img src="img/hoja.png" alt="">Nuestros productos</h2>
+
+  <div class="tarjetas">
+    <article class="tarjeta">
+      <img src="img/kit.jpg" alt="Kit básico">
+      <h3>Kit básico</h3>
+      <p>Malla, manguera y accesorios para recolectar agua lluvia.</p>
+      <span class="precio">$45.000</span>
+      <a href="#calculadora" class="boton-sec">Consultar</a>
+    </article>
+
+    <article class="tarjeta">
+      <img src="img/filtro.jpg" alt="Filtro">
+      <h3>Filtro</h3>
+      <p>Filtro sencillo para retener hojas y residuos.</p>
+      <span class="precio">$15.000</span>
+      <a href="#calculadora" class="boton-sec">Consultar</a>
+    </article>
+
+    <article class="tarjeta">
+      <img src="img/instalacion.jpg" alt="Instalación">
+      <h3>Instalación</h3>
+      <p>Asesoría e instalación del sistema.</p>
+      <span class="precio">$30.000</span>
+      <a href="#calculadora" class="boton-sec">Consultar</a>
+    </article>
+  </div>
+
+  <ol class="pasos">
+    <li><strong>Recolecta</strong> el agua de lluvia con el kit.</li>
+    <li><strong>Filtra</strong> hojas y residuos.</li>
+    <li><strong>Reutiliza y ahorra</strong> en riego y limpieza.</li>
+  </ol>
+
+  <p class="aviso"><strong>Importante:</strong> el agua lluvia recolectada se destina inicialmente a usos no potables, como riego y limpieza. No debe consumirse sin un tratamiento adecuado y un análisis que confirmen su potabilidad.</p>
+</section>
+
+<section id="promociones" class="promos">
+  <img src="img/para_ti.jpg" alt="Gota sonriente con el planeta y el mensaje Para ti">
+  <div class="promos-texto">
+    <span class="etiqueta">Para ti</span>
+    <h2>Kit completo con 15% de descuento</h2>
+    <p>Lleva el kit básico, el filtro y la instalación juntos y empieza a ahorrar desde el primer aguacero. Cupos limitados.</p>
+    <a href="#calculadora" class="boton">Calcular mi kit</a>
+  </div>
+</section>
+
+<section id="calculadora" class="calc">
+  <div class="calc-caja">
+    <div class="calc-titulo">
+      <img src="img/icono-calculadora.png" alt="">
+      <h2>Calcula tus ganancias</h2>
+    </div>
+
+    <p class="calc-sub">Consulta el precio, los costos y cuánto puedes ganar con cada producto.</p>
+
+    <form action="/api/calculadora" method="POST">
+
+      <div class="calc-fila">
+        <label for="producto">Producto:</label>
+        <select id="producto" name="producto" required>
+          <option value="">Selecciona una opción</option>
+          <option value="45000">Kit básico</option>
+          <option value="15000">Filtro</option>
+          <option value="30000">Instalación</option>
+        </select>
+      </div>
+
+      <div class="calc-fila">
+        <label for="precio">Precio de venta:</label>
+        <input type="number" id="precio" name="precio" min="0" placeholder="$" required>
+      </div>
+
+      <div class="calc-fila">
+        <label for="costo">Costo del producto:</label>
+        <input type="number" id="costo" name="costo" min="0" placeholder="$" required>
+      </div>
+
+      <button type="submit" class="boton">Calcular ganancia</button>
+
+    </form>
+  </div>
+</section>
+
+<section id="contacto" class="contacto">
+  <div class="contacto-caja">
+    <div class="contacto-col">
+      <h2>Contáctanos</h2>
+      <div class="iconos">
+        <a href="https://wa.me/573000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="img/icono-whatsapp.png" alt="WhatsApp"></a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/icono-instagram.png" alt="Instagram"></a>
+        <a href="mailto:hola@gotaagota.com" aria-label="Correo electrónico"><img src="img/icono-correo.png" alt="Correo"></a>
+      </div>
+    </div>
+
+    <ul class="contacto-datos">
+      <li><strong>WhatsApp:</strong> <a href="https://wa.me/573000000000" target="_blank" rel="noopener">300 000 0000</a></li>
+      <li><strong>Correo:</strong> <a href="mailto:hola@gotaagota.com">hola@gotaagota.com</a></li>
+      <li><strong>Ubicación:</strong> Colombia (envíos a todo el país)</li>
+      <li><strong>Horario:</strong> lunes a sábado, 8:00 a. m. - 6:00 p. m.</li>
+    </ul>
+
+    <p class="slogan">Juntos por un planeta con más vida</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <p class="pie-nombre">GOTA A GOTA</p>
+  <p class="pie-redes">
+    <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a> ·
+    <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a> ·
+    <a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+  </p>
+  <p>© 2026 Gota a Gota. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>

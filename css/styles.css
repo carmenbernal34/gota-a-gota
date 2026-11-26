@@ -1,0 +1,125 @@
+/* 1. IDENTIDAD VISUAL: colores tomados de las imágenes del proyecto */
+:root{
+  --marino:#0b2a6f;    /* texto y títulos */
+  --azul:#1a9bea;      /* agua */
+  --turquesa:#2ec8c0;
+  --verde:#3fc454;     /* hojas */
+  --lima:#a8e85f;
+  --cielo:#e6f5fd;     /* fondos suaves */
+  --menta:#e8f8e6;
+  --degradado:linear-gradient(135deg,#2ba6ee 0%,#34cdb8 55%,#5fd470 100%);
+}
+/* 2. TIPOGRAFÍA */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--marino);background:linear-gradient(180deg,var(--cielo),var(--menta))}
+h1,h2,h3,.logo,.boton,.boton-sec,.precio{font-family:Poppins,system-ui,sans-serif}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.15;margin-bottom:22px}
+h2 img{height:1.1em;vertical-align:-.15em;margin-right:10px}
+p{margin-bottom:12px}
+a{color:inherit}
+img{max-width:100%;display:block}
+section{padding:56px 6%;scroll-margin-top:84px}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+
+/* BOTONES */
+.boton,.boton-sec{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:1rem;color:#fff;background:var(--degradado);border-radius:999px;transition:transform .2s,box-shadow .2s,filter .2s}
+.boton{padding:14px 32px;box-shadow:0 8px 18px rgba(26,155,234,.3)}
+.boton-sec{padding:9px 24px}
+.boton:hover,.boton-sec:hover{transform:translateY(-3px);filter:brightness(1.07);box-shadow:0 12px 22px rgba(26,155,234,.35)}
+
+/* 3. ENCABEZADO */
+.encabezado{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 6%;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(11,42,111,.12)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.25rem;color:var(--marino)}
+.logo img{width:44px;height:44px}
+.menu{display:flex;gap:4px;align-items:center}
+.menu a{text-decoration:none;font-weight:700;padding:8px 16px;border-radius:999px;transition:background .2s,color .2s}
+.menu a:hover{background:var(--cielo);color:var(--azul)}
+.menu .menu-cta{background:var(--degradado);color:#fff}
+.menu-toggle,.menu-icono{display:none}
+
+/* 4. PORTADA */
+.portada{padding-top:26px;padding-bottom:30px;text-align:center}
+.portada-marco{position:relative;max-width:1180px;margin:auto;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(11,42,111,.22)}
+.portada-marco img{width:100%}
+.portada-boton{position:absolute;left:29%;top:66%;width:42%;text-align:center;padding:clamp(6px,1.4vw,14px) 0;font-size:clamp(.7rem,1.7vw,1.05rem)}
+.portada-frase{margin-top:16px;font:700 clamp(1.1rem,2.4vw,1.5rem) Poppins,sans-serif;color:var(--marino)}
+
+/* 5. SECCIONES */
+.nosotros{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;max-width:1180px;margin:auto}
+.nosotros-imagen{border-radius:28px;box-shadow:0 16px 34px rgba(11,42,111,.18);transition:transform .3s}
+.nosotros-imagen:hover{transform:scale(1.02)}
+.nosotros .boton{margin-top:8px}
+
+/* 6. CATÁLOGO */
+.catalogo{max-width:1180px;margin:auto;text-align:center}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px;margin-bottom:34px}
+.tarjeta{background:#fff;border-radius:26px;padding:14px 14px 26px;box-shadow:0 12px 28px rgba(11,42,111,.13);transition:transform .25s,box-shadow .25s}
+.tarjeta:hover{transform:translateY(-8px);box-shadow:0 20px 36px rgba(26,155,234,.28)}
+.tarjeta img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin-bottom:14px}
+.tarjeta h3{font-size:1.35rem}
+.tarjeta p{font-size:1rem;margin:4px 0 12px}
+.precio{display:inline-block;background:var(--lima);font-weight:800;font-size:1.4rem;padding:4px 26px;border-radius:999px;margin-bottom:14px}
+.pasos{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:22px;text-align:left}
+.pasos li{counter-increment:p;background:#fff;border-radius:18px;padding:14px 18px 14px 62px;position:relative;font-size:1rem;box-shadow:0 6px 14px rgba(11,42,111,.08)}
+.pasos li::before{content:counter(p);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--degradado);color:#fff;display:grid;place-items:center;font:700 1.1rem Poppins,sans-serif}
+.aviso{background:#fff;border-left:8px solid var(--verde);border-radius:14px;padding:14px 20px;font-size:.98rem;text-align:left;margin:0}
+
+/* 7. PROMOCIONES */
+.promos{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;max-width:1180px;margin:30px auto;border-radius:32px;background:var(--degradado);color:#fff;padding:34px}
+.promos img{border-radius:24px;box-shadow:0 14px 30px rgba(11,42,111,.28)}
+.promos h2{color:#fff}
+.etiqueta{display:inline-block;background:#fff;color:var(--marino);font-weight:800;padding:4px 18px;border-radius:999px;margin-bottom:12px}
+.promos .boton{background:#fff;color:var(--marino);box-shadow:0 8px 18px rgba(11,42,111,.25)}
+
+/* 8. CALCULADORA */
+.calc-caja{max-width:640px;margin:auto;background:var(--degradado);border-radius:30px;padding:34px;box-shadow:0 18px 40px rgba(26,155,234,.3)}
+.calc-titulo{display:flex;align-items:center;gap:16px}
+.calc-titulo img{width:64px;border-radius:16px}
+.calc-titulo h2{margin:0}
+.calc-sub{margin:14px 0 20px}
+.calc-fila{display:grid;grid-template-columns:.9fr 1.1fr;gap:12px;align-items:center;margin-bottom:12px}
+.calc-fila label,.calc-resultado span{background:rgba(255,255,255,.78);border-radius:14px;padding:10px 16px;font-weight:700}
+input,select{width:100%;padding:11px 14px;border:3px solid transparent;border-radius:14px;font:inherit;background:#fff;color:var(--marino)}
+input:focus,select:focus{border-color:var(--lima);outline:none}
+.calc .boton{background:#fff;color:var(--marino);margin:6px 0 18px;width:100%}
+.calc-resultado{margin:0}
+.calc-resultado output{background:var(--lima);border:3px solid var(--verde);border-radius:14px;padding:8px 16px;font:800 1.4rem Poppins,sans-serif}
+
+/* 9. CONTACTO */
+.contacto{padding-top:20px}
+.contacto-caja{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:28px;align-items:center;border-radius:28px;padding:30px 34px;background:linear-gradient(90deg,#c7ef5a,#5ed5a6 50%,#38b4ef);box-shadow:0 14px 30px rgba(11,42,111,.18)}
+.contacto h2{margin-bottom:14px;font-size:1.6rem}
+.iconos{display:flex;gap:14px}
+.iconos img{width:58px;height:58px;transition:transform .2s}
+.iconos a:hover img{transform:scale(1.15) rotate(-6deg)}
+.contacto-datos{list-style:none;font-size:1rem;border-left:3px solid rgba(11,42,111,.35);padding-left:24px}
+.contacto-datos li{margin-bottom:6px}
+.contacto-datos a{text-decoration:none;border-bottom:2px solid rgba(11,42,111,.4)}
+.slogan{font:400 clamp(1.4rem,2.8vw,2rem) Pacifico,cursive;line-height:1.3;text-align:center;margin:0}
+
+/* 10. PIE DE PÁGINA */
+.pie{background:var(--marino);color:#dff1fb;text-align:center;padding:32px 6%}
+.pie-nombre{font:800 1.4rem Poppins,sans-serif;color:#fff;margin-bottom:6px}
+.pie a{text-decoration:none;color:var(--lima)}
+.pie a:hover{text-decoration:underline}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* CELULARES */
+@media (max-width:860px){
+  body{font-size:17px}
+  section{padding:40px 5%}
+  .menu-icono{display:block;font-size:1.8rem;cursor:pointer}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;padding:8px 5% 16px;box-shadow:0 10px 20px rgba(11,42,111,.15)}
+  .menu a{padding:12px 16px}
+  .menu-toggle:checked ~ .menu{display:flex}
+  .nosotros,.promos,.contacto-caja{grid-template-columns:1fr}
+  .contacto-datos{border-left:0;padding-left:0}
+  .iconos{justify-content:flex-start}
+  .portada-boton{position:static;display:block;width:auto;margin:14px auto 0;max-width:340px;padding:12px 20px;font-size:1rem}
+  .portada-marco{background:#fff}
+  .calc-fila{grid-template-columns:1fr}
+  .calc-caja{padding:24px}
+}
